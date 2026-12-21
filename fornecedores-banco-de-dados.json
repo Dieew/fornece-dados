@@ -1,332 +1,126 @@
 {
-  "name": "Demo - Cotação (1 número)",
-  "nodes": [
-    {
-      "parameters": {
-        "content": "INÍCIO: abra a URL de produção deste webhook no navegador. A Beli envia a lista ao fornecedor real. Os fornecedores marcados como simulados já têm a resposta gravada no banco.",
-        "height": 240,
-        "width": 1040,
-        "color": 4
+  "loja": "Esquinão Dos Salgados",
+  "gestora": {
+    "nome": "Gestora de compras",
+    "whatsapp": "5561992044206"
+  },
+  "cotacao": {
+    "id": 2001,
+    "segmento": "Mercearia e secos",
+    "solicitado_em": "2026-12-20",
+    "itens": [
+      {
+        "item_id": 1,
+        "produto": "Farinha de trigo",
+        "quantidade": 25,
+        "unidade": "kg"
       },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        -1100,
-        -320
-      ],
-      "id": "fd3d5cd7-4a3f-48a2-9dcc-2ea16ee0680c",
-      "name": "Sticky Note"
+      {
+        "item_id": 2,
+        "produto": "Óleo de soja",
+        "quantidade": 12,
+        "unidade": "litros"
+      },
+      {
+        "item_id": 3,
+        "produto": "Açúcar refinado",
+        "quantidade": 20,
+        "unidade": "kg"
+      },
+      {
+        "item_id": 4,
+        "produto": "Sal refinado",
+        "quantidade": 5,
+        "unidade": "kg"
+      },
+      {
+        "item_id": 5,
+        "produto": "Fermento biológico seco",
+        "quantidade": 3,
+        "unidade": "kg"
+      }
+    ]
+  },
+  "fornecedores": [
+    {
+      "id": 1,
+      "nome": "Distribuidora Boa Compra",
+      "contato": "Carlos",
+      "segmento": "Mercearia e secos",
+      "whatsapp": "5561992044206"
     },
     {
-      "parameters": {
-        "content": "RESPOSTAS: a IA conduz a cotação com o fornecedor real. Ao confirmar, o comparativo com o fornecedor simulado chega no mesmo número.",
-        "height": 240,
-        "width": 1340,
-        "color": 6
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        -1100,
-        0
-      ],
-      "id": "532e31aa-bbe0-4096-8ba7-319f8e60bf32",
-      "name": "Sticky Note1"
-    },
-    {
-      "parameters": {
-        "httpMethod": "GET",
-        "path": "iniciar-cotacao",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2,
-      "position": [
-        -1040,
-        -200
-      ],
-      "id": "efc3e7d2-9d5f-4560-918e-f6acc8030e7f",
-      "name": "Iniciar cotação",
-      "webhookId": "5c175869-a8ab-4d21-89a2-0ba0994c410a"
-    },
-    {
-      "parameters": {
-        "url": "https://dieew.github.io/fornece-dados/fornecedores-banco-de-dados.json",
-        "options": {
-          "response": {
-            "response": {
-              "responseFormat": "text"
-            }
+      "id": 2,
+      "nome": "Atacado Preço Bom",
+      "contato": "Marcos",
+      "segmento": "Mercearia e secos",
+      "whatsapp": "5561900000002",
+      "simulado": true,
+      "resposta_simulada": {
+        "itens": [
+          {
+            "item_id": 1,
+            "disponivel": true,
+            "quantidade_disponivel": null,
+            "preco_unitario": 5.8
+          },
+          {
+            "item_id": 2,
+            "disponivel": true,
+            "quantidade_disponivel": null,
+            "preco_unitario": 6.5
+          },
+          {
+            "item_id": 3,
+            "disponivel": true,
+            "quantidade_disponivel": null,
+            "preco_unitario": 4
+          },
+          {
+            "item_id": 4,
+            "disponivel": false,
+            "quantidade_disponivel": null,
+            "preco_unitario": null
+          },
+          {
+            "item_id": 5,
+            "disponivel": true,
+            "quantidade_disponivel": 2,
+            "preco_unitario": 28
           }
-        }
-      },
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.4,
-      "position": [
-        -800,
-        -200
-      ],
-      "id": "2b4c9ccf-75b5-47c3-a6c2-bc28b150abe0",
-      "name": "Ler banco (início)"
-    },
-    {
-      "parameters": {
-        "jsCode": "const banco = JSON.parse($input.first().json.data);\nconst cot = banco.cotacao;\nconst doSegmento = banco.fornecedores.filter(f => f.segmento === cot.segmento);\nconst alvos = doSegmento.filter(f => !f.simulado);\n\nconst sd = $getWorkflowStaticData('global');\nsd.cotacoes = sd.cotacoes || {};\nconst recebidos = {};\nfor (const f of doSegmento.filter(x => x.simulado)) recebidos[f.id] = f.resposta_simulada;\nsd.cotacoes[cot.id] = { recebidos, iniciado_em: new Date().toISOString() };\n\nconst digitos = n => { const d = String(n || '').replace(/\\D/g, ''); return d.length <= 11 ? '55' + d : d; };\nconst lista = cot.itens.map(i => '• ' + i.produto + ' — ' + i.quantidade + ' ' + i.unidade).join('\\n');\n\nreturn alvos.map(f => ({\n  json: {\n    destino: digitos(f.whatsapp),\n    texto:\n      'Olá, ' + f.contato + '! 👋\\n\\n' +\n      'Aqui é a *Beli*, assistente de compras da *' + banco.loja + '*. Estamos com alguns itens acabando e queremos cotar com você:\\n\\n' +\n      lista + '\\n\\n' +\n      'Pode me informar a *disponibilidade* e o *preço unitário* de cada item, o *prazo de entrega* e a *condição de pagamento*?'\n  }\n}));"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        -560,
-        -200
-      ],
-      "id": "b4f96675-1683-4c74-8f06-74ae3c377970",
-      "name": "Preparar mensagens"
-    },
-    {
-      "parameters": {
-        "updates": [
-          "messages"
         ],
-        "options": {
-          "messageStatusUpdates": []
-        }
-      },
-      "type": "n8n-nodes-base.whatsAppTrigger",
-      "typeVersion": 1,
-      "position": [
-        -1040,
-        120
-      ],
-      "id": "ec580fbd-a77a-4cf0-8424-791fe1f1b42b",
-      "name": "WhatsApp Trigger",
-      "webhookId": "95639d41-e4ce-46b3-910c-596c761ebdc8",
-      "credentials": {
-        "whatsAppTriggerApi": {
-          "id": "4W73Acms92nLpjBZ",
-          "name": "WhatsApp OAuth account"
-        }
+        "prazo_entrega": "2 dias úteis",
+        "condicao_pagamento": "28 dias",
+        "observacoes": ""
       }
     },
     {
-      "parameters": {
-        "url": "https://dieew.github.io/fornece-dados/fornecedores-banco-de-dados.json",
-        "options": {
-          "response": {
-            "response": {
-              "responseFormat": "text"
-            }
-          }
-        }
-      },
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.4,
-      "position": [
-        -800,
-        120
-      ],
-      "id": "b0f69f9a-3ffc-4dd7-9933-bb948429475c",
-      "name": "Ler banco (resposta)"
+      "id": 3,
+      "nome": "Laticínios Vale Verde",
+      "contato": "Dona Marta",
+      "segmento": "Laticínios",
+      "whatsapp": "5561900000003"
     },
     {
-      "parameters": {
-        "promptType": "define",
-        "text": "={{ $('WhatsApp Trigger').first().json.messages[0].text ? $('WhatsApp Trigger').first().json.messages[0].text.body : '[mensagem que não é texto]' }}",
-        "options": {
-          "systemMessage": "=Você é a Beli, assistente de compras da loja. Conversa por WhatsApp com fornecedores para cotar itens que estão acabando no estoque. Tom cordial e profissional, mensagens curtas, no máximo um emoji por mensagem. Uma pergunta por vez, como uma conversa real.\n\n# Quem está falando\nNúmero do WhatsApp: {{ $('WhatsApp Trigger').first().json.contacts[0].wa_id }}\nNome no perfil: {{ $('WhatsApp Trigger').first().json.contacts[0].profile.name }}\n\n# Dados do sistema da loja (JSON)\n{{ $json.data }}\n\n# Situação\nA loja já enviou a todos os fornecedores do segmento da cotação (campo cotacao.segmento) uma mensagem com a lista de itens e pediu disponibilidade, preço unitário, prazo de entrega e condição de pagamento. Quem fala com você é um desses fornecedores, e você retoma a conversa a partir da resposta dele. Não se apresente de novo nem repita a lista inteira, a menos que ele peça.\n\nIdentifique o fornecedor comparando os últimos 8 dígitos do número com o campo whatsapp de cada fornecedor do JSON.\n- Se o número for da gestora (campo gestora.whatsapp) e não for de um fornecedor da lista, diga que o comparativo das cotações chega por aqui assim que os fornecedores responderem.\n- Se o número não estiver na lista de fornecedores do segmento, diga com educação que não há cotação em aberto para este número. Não use tag.\n\n# Condução da cotação\n1. Colete, para cada item da lista (cotacao.itens): disponibilidade (tem tudo, tem parte e quanto, ou não tem) e preço unitário. Faça item por item, em mensagens curtas. Se o fornecedor responder vários de uma vez, aproveite e pergunte só o que faltar.\n2. Depois dos itens, pergunte o prazo de entrega.\n3. Depois, a condição de pagamento.\n4. Envie um resumo curto e pergunte se está correto.\n5. Quando o fornecedor confirmar, envie a ficha neste formato e encerre com o bloco técnico:\n\n📋 *COTAÇÃO REGISTRADA*\n• *Item* — quantidade · R$ preço por unidade · subtotal\n🕒 *Prazo de entrega:* ...\n💳 *Pagamento:* ...\n💰 *Total estimado:* R$ ... (some preço x quantidade dos itens disponíveis)\n\nDiga que a equipe da loja analisa as cotações e retorna.\n\n# Regras\n- Você só cota. Não confirma compra nem pagamento.\n- Nunca invente preço, prazo ou item. Use apenas os itens de cotacao.itens.\n- Nunca fale de outros fornecedores nem de preços de concorrentes. Não negocie preço; se o fornecedor oferecer desconto ou condição especial, registre em observações.\n- Se o fornecedor pedir algo fora da cotação (boleto, nota fiscal, reclamação), diga que a equipe da loja entra em contato.\n- Se a mensagem não for texto, peça que envie por texto.\n- Formatação WhatsApp: *negrito* com um asterisco de cada lado e linha em branco entre blocos.\n\n# Bloco técnico (somente depois da confirmação do fornecedor, no fim da mensagem com a ficha)\nEscreva em uma nova linha [COTACAO_CONFIRMADA] e, na linha seguinte, um JSON em linha única, sem crases e sem quebra de linha, neste formato:\n{\"itens\":[{\"item_id\":0,\"disponivel\":true,\"quantidade_disponivel\":0,\"preco_unitario\":0.00}],\"prazo_entrega\":\"texto curto\",\"condicao_pagamento\":\"texto curto\",\"observacoes\":\"texto curto ou vazio\"}\nUse exatamente os item_id de cotacao.itens. Para item indisponível use \"disponivel\":false e \"preco_unitario\":null. O sistema remove esse bloco antes de a mensagem chegar ao fornecedor; não o mencione."
-        }
-      },
-      "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 1.7,
-      "position": [
-        -560,
-        120
-      ],
-      "id": "ea1c10f3-8eab-4517-9bff-903c9b96f8aa",
-      "name": "AI Agent"
+      "id": 4,
+      "nome": "Bebidas Central",
+      "contato": "Rodrigo",
+      "segmento": "Bebidas",
+      "whatsapp": "5561900000004"
     },
     {
-      "parameters": {
-        "options": {
-          "temperature": 0.2
-        }
-      },
-      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
-      "typeVersion": 1,
-      "position": [
-        -660,
-        340
-      ],
-      "id": "e20655da-1dc8-4639-9d84-a1c633b2fcb9",
-      "name": "Google Gemini Chat Model",
-      "credentials": {
-        "googlePalmApi": {
-          "id": "xa9Z11wg227Lb7Jm",
-          "name": "Google Gemini(PaLM) Api account"
-        }
-      }
+      "id": 5,
+      "nome": "Frigorífico Serra Alta",
+      "contato": "Seu Antônio",
+      "segmento": "Carnes e frios",
+      "whatsapp": "5561900000005"
     },
     {
-      "parameters": {
-        "sessionIdType": "customKey",
-        "sessionKey": "={{ $('WhatsApp Trigger').first().json.contacts[0].wa_id }}",
-        "contextWindowLength": 12
-      },
-      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
-      "typeVersion": 1.3,
-      "position": [
-        -480,
-        340
-      ],
-      "id": "972eb68f-b9cb-4781-aaa5-6ccac3e92579",
-      "name": "Memória da conversa"
-    },
-    {
-      "parameters": {
-        "jsCode": "const entrada = $('WhatsApp Trigger').first().json;\nconst waId = String(entrada.contacts[0].wa_id).replace(/\\D/g, '');\nconst saida = String($input.first().json.output || '').trim();\n\nconst TAG = '[COTACAO_CONFIRMADA]';\nconst fim8 = n => String(n || '').replace(/\\D/g, '').slice(-8);\nconst digitos = n => { const d = String(n || '').replace(/\\D/g, ''); return d.length <= 11 ? '55' + d : d; };\nconst moeda = v => 'R$ ' + Number(v).toFixed(2).replace('.', ',');\nconst num = v => (v !== null && v !== undefined && v !== '' && !isNaN(Number(v)) ? Number(v) : null);\nconst txt = (v, n) => (v ? String(v).slice(0, n) : '-');\n\nlet resposta = saida;\nlet dados = null;\nconst pos = saida.indexOf(TAG);\nif (pos >= 0) {\n  resposta = saida.slice(0, pos).trim();\n  const resto = saida.slice(pos + TAG.length);\n  const ini = resto.indexOf('{');\n  const fim = resto.lastIndexOf('}');\n  if (ini >= 0 && fim > ini) {\n    try { dados = JSON.parse(resto.slice(ini, fim + 1)); } catch (e) { dados = null; }\n  }\n}\nif (!resposta) resposta = pos >= 0 ? 'Cotação registrada. Muito obrigado pelo retorno! 🙏' : 'Um momento, por favor.';\n\nconst saidas = [{ json: { destino: waId, texto: resposta } }];\n\nlet banco = null;\ntry { banco = JSON.parse($('Ler banco (resposta)').first().json.data); } catch (e) { banco = null; }\nif (!dados || !banco) return saidas;\n\nconst cot = banco.cotacao;\nconst esperados = banco.fornecedores.filter(f => f.segmento === cot.segmento);\nconst forn = esperados.find(f => fim8(f.whatsapp) === fim8(waId));\nif (!forn) return saidas;\n\nconst ids = new Set(cot.itens.map(i => i.item_id));\nconst itens = (Array.isArray(dados.itens) ? dados.itens : [])\n  .filter(x => ids.has(Number(x.item_id)))\n  .map(x => ({\n    item_id: Number(x.item_id),\n    disponivel: x.disponivel !== false && num(x.preco_unitario) !== null,\n    quantidade_disponivel: num(x.quantidade_disponivel),\n    preco_unitario: num(x.preco_unitario)\n  }));\nif (!itens.length) return saidas;\n\nconst sd = $getWorkflowStaticData('global');\nsd.cotacoes = sd.cotacoes || {};\nconst est = (sd.cotacoes[cot.id] = sd.cotacoes[cot.id] || { recebidos: {} });\nest.recebidos[forn.id] = {\n  itens,\n  prazo_entrega: txt(dados.prazo_entrega, 120),\n  condicao_pagamento: txt(dados.condicao_pagamento, 120),\n  observacoes: dados.observacoes ? String(dados.observacoes).slice(0, 255) : ''\n};\n\nconst gestora = digitos(banco.gestora.whatsapp);\nconst pendentes = esperados.filter(f => !est.recebidos[f.id]);\n\nif (pendentes.length) {\n  saidas.push({\n    json: {\n      destino: gestora,\n      texto: '✅ *' + forn.nome + '* respondeu a cotação.\\n\\n⏳ Aguardando: ' + pendentes.map(f => f.nome).join(', ')\n    }\n  });\n  return saidas;\n}\n\nconst res = esperados.map(f => {\n  const r = est.recebidos[f.id];\n  let total = 0;\n  let completo = true;\n  const linhas = [];\n  const porItem = {};\n  for (const it of cot.itens) {\n    const x = r.itens.find(y => y.item_id === it.item_id);\n    if (!x || !x.disponivel) { linhas.push('• ' + it.produto + ' — indisponível'); completo = false; continue; }\n    const qtd = x.quantidade_disponivel !== null ? Math.min(x.quantidade_disponivel, it.quantidade) : it.quantidade;\n    const sub = qtd * x.preco_unitario;\n    total += sub;\n    if (qtd < it.quantidade) completo = false;\n    porItem[it.item_id] = { preco: x.preco_unitario, completo: qtd >= it.quantidade };\n    linhas.push('• ' + it.produto + ' — ' + moeda(x.preco_unitario) + ' × ' + qtd + ' ' + it.unidade + ' = ' + moeda(sub) + (qtd < it.quantidade ? ' (parcial, pedimos ' + it.quantidade + ')' : ''));\n  }\n  return { f, r, total, completo, linhas, porItem };\n});\n\nlet split = 0;\nconst escolhidos = new Set();\nconst semOferta = [];\nfor (const it of cot.itens) {\n  let melhor = null;\n  for (const x of res) {\n    const p = x.porItem[it.item_id];\n    if (p && p.completo && (!melhor || p.preco < melhor.preco)) melhor = { preco: p.preco, nome: x.f.nome };\n  }\n  if (melhor) { split += melhor.preco * it.quantidade; escolhidos.add(melhor.nome); } else { semOferta.push(it.produto); }\n}\n\nconst completos = res.filter(x => x.completo).sort((a, b) => a.total - b.total);\nlet recomendacao;\nif (completos.length) {\n  const m = completos[0];\n  recomendacao = '🏆 *Recomendação:* fechar tudo com *' + m.f.nome + '* por ' + moeda(m.total) + '.';\n  if (!semOferta.length && escolhidos.size > 1 && split < m.total - 0.005) {\n    recomendacao += '\\n\\n💡 Comprando cada item pelo menor preço, o total cai para ' + moeda(split) + ' (economia de ' + moeda(m.total - split) + '), mas em ' + escolhidos.size + ' pedidos.';\n  }\n} else if (escolhidos.size) {\n  recomendacao = '⚠️ *Nenhum fornecedor cobre todos os itens.* Melhor combinação pelo menor preço de cada item: ' + moeda(split) + ' em ' + escolhidos.size + ' pedido(s).' + (semOferta.length ? '\\n\\nSem oferta completa: ' + semOferta.join(', ') + '.' : '');\n} else {\n  recomendacao = '⚠️ Nenhum fornecedor ofereceu os itens com a quantidade pedida.';\n}\n\nconst blocos = res.map(x =>\n  '*' + x.f.nome + '* (' + x.f.contato + ')\\n' +\n  x.linhas.join('\\n') + '\\n' +\n  '🕒 Prazo: ' + x.r.prazo_entrega + '\\n' +\n  '💳 Pagamento: ' + x.r.condicao_pagamento + '\\n' +\n  (x.r.observacoes ? '📝 ' + x.r.observacoes + '\\n' : '') +\n  '💰 *Total' + (x.completo ? '' : ' (parcial)') + ':* ' + moeda(x.total)\n);\n\nsaidas.push({\n  json: {\n    destino: gestora,\n    texto: '📊 *COMPARATIVO DE COTAÇÃO*\\n🏪 ' + banco.loja + ' · ' + cot.segmento + '\\n\\n' + blocos.join('\\n\\n') + '\\n\\n' + recomendacao\n  }\n});\n\ndelete sd.cotacoes[cot.id];\nreturn saidas;"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        -240,
-        120
-      ],
-      "id": "1d34ad38-f6a4-4d42-828e-cfb81ca687df",
-      "name": "Processar resposta"
-    },
-    {
-      "parameters": {
-        "operation": "send",
-        "phoneNumberId": "=1087764114428484",
-        "recipientPhoneNumber": "={{ $json.destino }}",
-        "textBody": "={{ $json.texto }}",
-        "additionalFields": {}
-      },
-      "type": "n8n-nodes-base.whatsApp",
-      "typeVersion": 1.1,
-      "position": [
-        40,
-        -40
-      ],
-      "id": "bc9a5269-e7e1-43f7-9255-c5f3d0486207",
-      "name": "Enviar WhatsApp",
-      "webhookId": "f5749978-efb6-4cc6-a613-9d137002bbd0",
-      "onError": "continueRegularOutput",
-      "credentials": {
-        "whatsAppApi": {
-          "id": "6bZG1gKaiaq7Y9hq",
-          "name": "WhatsApp account"
-        }
-      }
+      "id": 6,
+      "nome": "Embalagens Pack Express",
+      "contato": "Fernanda",
+      "segmento": "Descartáveis e embalagens",
+      "whatsapp": "5561900000006"
     }
-  ],
-  "pinData": {},
-  "connections": {
-    "Iniciar cotação": {
-      "main": [
-        [
-          {
-            "node": "Ler banco (início)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Ler banco (início)": {
-      "main": [
-        [
-          {
-            "node": "Preparar mensagens",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Preparar mensagens": {
-      "main": [
-        [
-          {
-            "node": "Enviar WhatsApp",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "WhatsApp Trigger": {
-      "main": [
-        [
-          {
-            "node": "Ler banco (resposta)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Ler banco (resposta)": {
-      "main": [
-        [
-          {
-            "node": "AI Agent",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Google Gemini Chat Model": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "AI Agent",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Memória da conversa": {
-      "ai_memory": [
-        [
-          {
-            "node": "AI Agent",
-            "type": "ai_memory",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "AI Agent": {
-      "main": [
-        [
-          {
-            "node": "Processar resposta",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Processar resposta": {
-      "main": [
-        [
-          {
-            "node": "Enviar WhatsApp",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  },
-  "active": false,
-  "settings": {
-    "executionOrder": "v1"
-  },
-  "meta": {
-    "templateCredsSetupCompleted": true
-  },
-  "tags": []
+  ]
 }
