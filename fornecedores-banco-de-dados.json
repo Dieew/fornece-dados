@@ -1,236 +1,88 @@
 {
-  "loja": "Lanchonete Sabor da Esquina",
-  "solicitado_em": "2026-12-20",
+  "loja": "Esquinão Dos Salgados",
+  "gestora": {
+    "nome": "Gestora de compras",
+    "whatsapp": "5561900000099"
+  },
+  "cotacao": {
+    "id": 2001,
+    "segmento": "Mercearia e secos",
+    "solicitado_em": "2026-12-20",
+    "itens": [
+      {
+        "item_id": 1,
+        "produto": "Farinha de trigo",
+        "quantidade": 25,
+        "unidade": "kg"
+      },
+      {
+        "item_id": 2,
+        "produto": "Óleo de soja",
+        "quantidade": 12,
+        "unidade": "litros"
+      },
+      {
+        "item_id": 3,
+        "produto": "Açúcar refinado",
+        "quantidade": 20,
+        "unidade": "kg"
+      },
+      {
+        "item_id": 4,
+        "produto": "Sal refinado",
+        "quantidade": 5,
+        "unidade": "kg"
+      },
+      {
+        "item_id": 5,
+        "produto": "Fermento biológico seco",
+        "quantidade": 3,
+        "unidade": "kg"
+      }
+    ]
+  },
   "fornecedores": [
     {
       "id": 1,
       "nome": "Distribuidora Boa Compra",
       "contato": "Carlos",
-      "categoria": "Mercearia e secos",
-      "whatsapp": "5561900000001",
-      "solicitacao_id": 1024,
-      "itens": [
-        {
-          "item_id": 1,
-          "produto": "Farinha de trigo",
-          "quantidade": 25,
-          "unidade": "kg"
-        },
-        {
-          "item_id": 2,
-          "produto": "Óleo de soja",
-          "quantidade": 12,
-          "unidade": "litros"
-        },
-        {
-          "item_id": 3,
-          "produto": "Açúcar refinado",
-          "quantidade": 20,
-          "unidade": "kg"
-        },
-        {
-          "item_id": 4,
-          "produto": "Sal refinado",
-          "quantidade": 5,
-          "unidade": "kg"
-        }
-      ]
+      "segmento": "Mercearia e secos",
+      "whatsapp": "5561992044206"
     },
     {
       "id": 2,
-      "nome": "Laticínios Vale Verde",
-      "contato": "Dona Marta",
-      "categoria": "Laticínios",
-      "whatsapp": "5561900000002",
-      "solicitacao_id": 1025,
-      "itens": [
-        {
-          "item_id": 5,
-          "produto": "Queijo mussarela",
-          "quantidade": 8,
-          "unidade": "kg"
-        },
-        {
-          "item_id": 6,
-          "produto": "Requeijão cremoso",
-          "quantidade": 6,
-          "unidade": "kg"
-        },
-        {
-          "item_id": 7,
-          "produto": "Leite integral",
-          "quantidade": 24,
-          "unidade": "litros"
-        }
-      ]
+      "nome": "Atacado Preço Bom",
+      "contato": "Marcos",
+      "segmento": "Mercearia e secos",
+      "whatsapp": "5561900000002"
     },
     {
       "id": 3,
-      "nome": "Bebidas Central",
-      "contato": "Rodrigo",
-      "categoria": "Bebidas",
-      "whatsapp": "5561900000003",
-      "solicitacao_id": 1026,
-      "itens": [
-        {
-          "item_id": 8,
-          "produto": "Refrigerante lata 350 ml (cx 12 un)",
-          "quantidade": 10,
-          "unidade": "cx"
-        },
-        {
-          "item_id": 9,
-          "produto": "Água mineral 500 ml (fardo 12 un)",
-          "quantidade": 8,
-          "unidade": "fardo"
-        },
-        {
-          "item_id": 10,
-          "produto": "Suco de caixinha 200 ml (cx 27 un)",
-          "quantidade": 4,
-          "unidade": "cx"
-        }
-      ]
+      "nome": "Laticínios Vale Verde",
+      "contato": "Dona Marta",
+      "segmento": "Laticínios",
+      "whatsapp": "5561900000003"
     },
     {
       "id": 4,
-      "nome": "Frigorífico Serra Alta",
-      "contato": "Seu Antônio",
-      "categoria": "Carnes e frios",
-      "whatsapp": "5561900000004",
-      "solicitacao_id": 1027,
-      "itens": [
-        {
-          "item_id": 11,
-          "produto": "Peito de frango",
-          "quantidade": 30,
-          "unidade": "kg"
-        },
-        {
-          "item_id": 12,
-          "produto": "Carne moída",
-          "quantidade": 15,
-          "unidade": "kg"
-        },
-        {
-          "item_id": 13,
-          "produto": "Presunto fatiado",
-          "quantidade": 6,
-          "unidade": "kg"
-        },
-        {
-          "item_id": 14,
-          "produto": "Bacon",
-          "quantidade": 4,
-          "unidade": "kg"
-        }
-      ]
+      "nome": "Bebidas Central",
+      "contato": "Rodrigo",
+      "segmento": "Bebidas",
+      "whatsapp": "5561900000004"
     },
     {
       "id": 5,
-      "nome": "Hortifruti Fazenda Nova",
-      "contato": "Juliana",
-      "categoria": "Hortifruti",
-      "whatsapp": "5561900000005",
-      "solicitacao_id": 1028,
-      "itens": [
-        {
-          "item_id": 15,
-          "produto": "Tomate",
-          "quantidade": 15,
-          "unidade": "kg"
-        },
-        {
-          "item_id": 16,
-          "produto": "Alface americana",
-          "quantidade": 20,
-          "unidade": "un"
-        },
-        {
-          "item_id": 17,
-          "produto": "Cebola",
-          "quantidade": 10,
-          "unidade": "kg"
-        }
-      ]
+      "nome": "Frigorífico Serra Alta",
+      "contato": "Seu Antônio",
+      "segmento": "Carnes e frios",
+      "whatsapp": "5561900000005"
     },
     {
       "id": 6,
       "nome": "Embalagens Pack Express",
       "contato": "Fernanda",
-      "categoria": "Descartáveis e embalagens",
-      "whatsapp": "5561900000006",
-      "solicitacao_id": 1029,
-      "itens": [
-        {
-          "item_id": 18,
-          "produto": "Embalagem para viagem 500 ml",
-          "quantidade": 300,
-          "unidade": "un"
-        },
-        {
-          "item_id": 19,
-          "produto": "Copo descartável 200 ml (pct 100 un)",
-          "quantidade": 10,
-          "unidade": "pct"
-        },
-        {
-          "item_id": 20,
-          "produto": "Guardanapo (pct 50 un)",
-          "quantidade": 20,
-          "unidade": "pct"
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "nome": "Padaria Atacado Pão Quente",
-      "contato": "Seu Zé",
-      "categoria": "Pães e massas",
-      "whatsapp": "5561900000007",
-      "solicitacao_id": 1030,
-      "itens": [
-        {
-          "item_id": 21,
-          "produto": "Pão de hambúrguer",
-          "quantidade": 120,
-          "unidade": "un"
-        },
-        {
-          "item_id": 22,
-          "produto": "Pão de hot dog",
-          "quantidade": 80,
-          "unidade": "un"
-        }
-      ]
-    },
-    {
-      "id": 8,
-      "nome": "Gás e Limpeza Brasília",
-      "contato": "Paulo",
-      "categoria": "Gás e limpeza",
-      "whatsapp": "5561900000008",
-      "solicitacao_id": 1031,
-      "itens": [
-        {
-          "item_id": 23,
-          "produto": "Botijão de gás P13",
-          "quantidade": 3,
-          "unidade": "un"
-        },
-        {
-          "item_id": 24,
-          "produto": "Detergente neutro 5 L",
-          "quantidade": 4,
-          "unidade": "galão"
-        },
-        {
-          "item_id": 25,
-          "produto": "Desinfetante 5 L",
-          "quantidade": 3,
-          "unidade": "galão"
-        }
-      ]
+      "segmento": "Descartáveis e embalagens",
+      "whatsapp": "5561900000006"
     }
   ]
 }
