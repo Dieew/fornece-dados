@@ -54,45 +54,7 @@
       "nome": "Atacado Preço Bom",
       "contato": "Marcos",
       "segmento": "Mercearia e secos",
-      "whatsapp": "5561900000002",
-      "simulado": true,
-      "resposta_simulada": {
-        "itens": [
-          {
-            "item_id": 1,
-            "disponivel": true,
-            "quantidade_disponivel": null,
-            "preco_unitario": 5.8
-          },
-          {
-            "item_id": 2,
-            "disponivel": true,
-            "quantidade_disponivel": null,
-            "preco_unitario": 6.5
-          },
-          {
-            "item_id": 3,
-            "disponivel": true,
-            "quantidade_disponivel": null,
-            "preco_unitario": 4
-          },
-          {
-            "item_id": 4,
-            "disponivel": false,
-            "quantidade_disponivel": null,
-            "preco_unitario": null
-          },
-          {
-            "item_id": 5,
-            "disponivel": true,
-            "quantidade_disponivel": 2,
-            "preco_unitario": 28
-          }
-        ],
-        "prazo_entrega": "2 dias úteis",
-        "condicao_pagamento": "28 dias",
-        "observacoes": ""
-      }
+      "whatsapp": "5561993875056"
     },
     {
       "id": 3,
