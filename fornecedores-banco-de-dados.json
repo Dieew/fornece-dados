@@ -1,0 +1,43 @@
+{
+  "loja": "Lanchonete Sabor da Esquina",
+  "solicitacao_id": 1024,
+  "solicitado_em": "2026-12-20",
+  "fornecedor": {
+    "nome": "Distribuidora Boa Compra",
+    "contato": "Carlos"
+  },
+  "itens": [
+    {
+      "item_id": 1,
+      "produto": "Farinha de trigo",
+      "quantidade": 25,
+      "unidade": "kg",
+      "estoque_atual": 3,
+      "estoque_minimo": 10
+    },
+    {
+      "item_id": 2,
+      "produto": "Óleo de soja",
+      "quantidade": 12,
+      "unidade": "litros",
+      "estoque_atual": 2,
+      "estoque_minimo": 6
+    },
+    {
+      "item_id": 3,
+      "produto": "Queijo mussarela",
+      "quantidade": 8,
+      "unidade": "kg",
+      "estoque_atual": 1,
+      "estoque_minimo": 4
+    },
+    {
+      "item_id": 4,
+      "produto": "Embalagem para viagem",
+      "quantidade": 300,
+      "unidade": "un",
+      "estoque_atual": 40,
+      "estoque_minimo": 100
+    }
+  ]
+}
