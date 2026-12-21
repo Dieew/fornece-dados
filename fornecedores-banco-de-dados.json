@@ -12,32 +12,32 @@
       {
         "item_id": 1,
         "produto": "Farinha de trigo",
-        "quantidade": 25,
-        "unidade": "kg"
+        "embalagem": "saco de 25 kg",
+        "quantidade": 2
       },
       {
         "item_id": 2,
         "produto": "Óleo de soja",
-        "quantidade": 12,
-        "unidade": "litros"
+        "embalagem": "caixa com 20 un de 900 ml",
+        "quantidade": 1
       },
       {
         "item_id": 3,
         "produto": "Açúcar refinado",
-        "quantidade": 20,
-        "unidade": "kg"
+        "embalagem": "saco de 5 kg",
+        "quantidade": 4
       },
       {
         "item_id": 4,
         "produto": "Sal refinado",
-        "quantidade": 5,
-        "unidade": "kg"
+        "embalagem": "pacote de 1 kg",
+        "quantidade": 5
       },
       {
         "item_id": 5,
         "produto": "Fermento biológico seco",
-        "quantidade": 3,
-        "unidade": "kg"
+        "embalagem": "pacote de 500 g",
+        "quantidade": 6
       }
     ]
   },
